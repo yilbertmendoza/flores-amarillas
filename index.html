@@ -2,53 +2,411 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Flores de Yuli 🌻🍁</title>
-  <link rel="stylesheet" href="styles.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flores de Yuli 🌻💜</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Georgia', serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #667eea 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+      overflow: hidden;
+      position: relative;
+    }
+
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    /* Partículas de corazones flotantes */
+    .hearts-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 20px;
+      color: rgba(255, 255, 255, 0.6);
+      animation: floatHeart 10s infinite;
+      opacity: 0;
+    }
+
+    @keyframes floatHeart {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .container {
+      position: relative;
+      z-index: 10;
+      perspective: 1500px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+    }
+
+    /* Título principal */
+    .main-title {
+      font-size: 3em;
+      color: white;
+      text-align: center;
+      text-shadow: 0 0 20px rgba(147, 51, 234, 0.8),
+                   0 0 40px rgba(147, 51, 234, 0.6),
+                   0 0 60px rgba(147, 51, 234, 0.4);
+      animation: pulse 2s ease-in-out infinite;
+      margin-bottom: 20px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .subtitle {
+      font-size: 1.5em;
+      color: rgba(255, 255, 255, 0.95);
+      text-align: center;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+      margin-bottom: 10px;
+      font-style: italic;
+    }
+
+    /* Sobre mejorado */
+    .envelope {
+      width: 400px;
+      height: 280px;
+      position: relative;
+      cursor: pointer;
+      transition: all 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      transform-style: preserve-3d;
+      filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.4));
+    }
+
+    .envelope:hover {
+      transform: translateY(-10px) rotateX(5deg);
+      filter: drop-shadow(0 30px 60px rgba(147, 51, 234, 0.6));
+    }
+
+    .envelope.open {
+      transform: translateY(-50px) rotateX(-10deg);
+    }
+
+    .envelope-inner {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+
+    .envelope.open .envelope-inner {
+      transform: rotateY(180deg);
+    }
+
+    .envelope-front,
+    .envelope-back {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      backface-visibility: hidden;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .envelope-front {
+      background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 30px;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      box-shadow: inset 0 0 30px rgba(255, 255, 255, 0.1);
+    }
+
+    .envelope-back {
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+      transform: rotateY(180deg);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      position: relative;
+    }
+
+    .postage-stamp {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      border: 2px dashed rgba(255, 255, 255, 0.6);
+      border-radius: 5px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-size: 30px;
+      animation: stamp 3s ease-in-out infinite;
+    }
+
+    @keyframes stamp {
+      0%, 100% { transform: rotate(-5deg); }
+      50% { transform: rotate(5deg); }
+    }
+
+    .address {
+      width: 100%;
+      color: white;
+      font-size: 1.1em;
+    }
+
+    .address p {
+      margin: 15px 0;
+      padding: 10px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 8px;
+      backdrop-filter: blur(10px);
+    }
+
+    .address span:first-child {
+      font-weight: bold;
+      display: inline-block;
+      margin-right: 8px;
+      color: #fbbf24;
+    }
+
+    .letter {
+      width: 100%;
+      height: 100%;
+      background: white;
+      border-radius: 8px;
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      font-size: 1.1em;
+      color: #4a1d96;
+      box-shadow: inset 0 0 20px rgba(168, 85, 247, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .letter::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(168, 85, 247, 0.1), transparent);
+      animation: shine 3s infinite;
+    }
+
+    @keyframes shine {
+      0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+      100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+    }
+
+    .custom-image,
+    .custom-image2 {
+      max-width: 80px;
+      height: auto;
+      margin: 10px 0;
+      border-radius: 50%;
+      border: 3px solid #a855f7;
+      box-shadow: 0 5px 15px rgba(168, 85, 247, 0.4);
+      animation: bounce 2s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .custom-image2 {
+      animation-delay: 0.5s;
+    }
+
+    .highlight {
+      color: #a855f7;
+      font-weight: bold;
+      font-size: 1.3em;
+      display: block;
+      margin-top: 10px;
+      text-shadow: 0 0 10px rgba(168, 85, 247, 0.5);
+      animation: glow 2s ease-in-out infinite;
+    }
+
+    @keyframes glow {
+      0%, 100% { text-shadow: 0 0 10px rgba(168, 85, 247, 0.5); }
+      50% { text-shadow: 0 0 20px rgba(168, 85, 247, 0.8), 0 0 30px rgba(168, 85, 247, 0.6); }
+    }
+
+    .letter-button {
+      padding: 18px 40px;
+      font-size: 1.3em;
+      background: linear-gradient(135deg, #a855f7, #ec4899);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: bold;
+      box-shadow: 0 10px 30px rgba(168, 85, 247, 0.5);
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .letter-button::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    .letter-button:hover::before {
+      width: 400px;
+      height: 400px;
+    }
+
+    .letter-button:hover {
+      transform: scale(1.1) translateY(-5px);
+      box-shadow: 0 15px 40px rgba(168, 85, 247, 0.7);
+    }
+
+    .letter-button:active {
+      transform: scale(1.05) translateY(-2px);
+    }
+
+    .letter-button span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .click-hint {
+      color: white;
+      font-size: 1.1em;
+      text-align: center;
+      margin-top: 15px;
+      animation: blink 2s ease-in-out infinite;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .envelope {
+        width: 320px;
+        height: 220px;
+      }
+
+      .main-title {
+        font-size: 2em;
+      }
+
+      .subtitle {
+        font-size: 1.2em;
+      }
+
+      .letter-button {
+        padding: 15px 30px;
+        font-size: 1.1em;
+      }
+    }
+  </style>
 </head>
 
 <body>
+  <!-- Corazones flotantes -->
+  <div class="hearts-container" id="heartsContainer"></div>
+
   <div class="container">
+    <h1 class="main-title">💜 El Amor de Mi Vida 💜</h1>
+    <p class="subtitle">Para la mujer que ilumina mi existencia</p>
+
     <div class="envelope">
       <div class="envelope-inner">
 
         <!-- Frente de la carta -->
         <div class="envelope-front">
-          <div class="postage-stamp">
-            <svg fill="currentColor" version="1.1" xmlns="http://www.w3.org/2000/svg" 
-              viewBox="0 0 300 300" xml:space="preserve">
-              <path d="M253.98,257.652c0-8.568,8.568-17.748,17.136-18.361c-1.224-4.895-1.224-10.402-0.611-15.299 ..."></path>
-            </svg>
-          </div>
+          <div class="postage-stamp">💜</div>
           <div class="address">
-            <p><span>Para:</span> <span>Yuli Paola Perez Silva - El amor de mi vida</span></p>
-            <p><span>De:</span> <span>Tu amor</span></p>
+            <p><span>Para:</span> <span>Yuli Paola Pérez Silva - El amor de mi vida</span></p>
+            <p><span>De:</span> <span>Tu amor eterno</span></p>
           </div>
         </div>
 
         <!-- Reverso con la carta -->
         <div class="envelope-back">
-          <div class="top-fold"></div>
           <div class="letter">
             <img src="https://img.freepik.com/vector-premium/pulgar-dedos-imprimir-marca-huella-dactilar-amor-corazon_53500-1839.jpg" 
                  alt="love1" class="custom-image">
 
             <p>
               No podías quedarte sin tus flores amarillas, 
-              ahora mas que nunca 👑❤️ 
-              <span class="highlight">¡Te Amo!</span>
+              ahora más que nunca 👑❤️ 
+              <span class="highlight">¡Te Amo con toda mi alma!</span>
             </p>
 
-            <img src="mochixd.png" alt="love2" class="custom-image2">
+            <img src="mochixd.png" alt="love2" class="custom-image2" onerror="this.style.display='none'">
           </div>
         </div>
 
       </div>
     </div>
 
-    <!-- 🌼 Botón debajo de la carta -->
-    <p></p>
-    <p></p>
-    <button id="goToFlowers" class="letter-button"> Ver tus flores ->🌻</button>
+    <p class="click-hint">👆 Haz clic en la carta para abrirla</p>
+    <button id="goToFlowers" class="letter-button"><span>Ver tus flores 🌻</span></button>
   </div>
 
   <!-- 🎵 Audio oculto -->
@@ -58,6 +416,27 @@
   </audio>
 
   <script>
+    // Crear corazones flotantes
+    function createHearts() {
+      const container = document.getElementById('heartsContainer');
+      const hearts = ['💜', '💕', '💗', '💖', '❤️', '🌸'];
+      
+      for (let i = 0; i < 20; i++) {
+        setTimeout(() => {
+          const heart = document.createElement('div');
+          heart.className = 'heart';
+          heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+          heart.style.left = Math.random() * 100 + '%';
+          heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+          heart.style.animationDelay = Math.random() * 5 + 's';
+          heart.style.animationDuration = (Math.random() * 5 + 8) + 's';
+          container.appendChild(heart);
+        }, i * 200);
+      }
+    }
+
+    createHearts();
+
     const envelope = document.querySelector(".envelope");
     const music = document.getElementById("bg-music");
 
